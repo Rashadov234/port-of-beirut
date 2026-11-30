@@ -13,7 +13,7 @@ import Sparkline from './Sparkline';
  */
 export default function Manifest({ monthIndex, focusedMetric, onSelectMetric, onClose, onSelectMonth }) {
   return (
-    <aside className="card manifest" id="man" aria-live="polite">
+    <aside className="card manifest" aria-live="polite">
       {focusedMetric ? (
         <MetricDetail
           metric={focusedMetric}
@@ -124,7 +124,7 @@ function MetricDetail({ metric, monthIndex, onClose, onSelectMonth }) {
         <p className="fine">{t.sparkHint}</p>
 
         <p>
-          <button className="pill" type="button" id="mback" onClick={onClose}>
+          <button className="pill" type="button" onClick={onClose}>
             {t.wholeHarbour}
           </button>
         </p>

@@ -11,7 +11,7 @@ export default function KeyFigureStamps() {
       <div className="wrap">
         <h2>{t.stampsTitle}</h2>
         <p className="hint">{t.stampsIntro}</p>
-        <div className="stamps" id="stamps">
+        <div className="stamps">
           {KEY_FIGURES.map((figure, i) => (
             // Keyed by language too, so every stamp turns face-up again when the language changes.
             <Stamp key={`${lang}-${i}`} figure={figure} />

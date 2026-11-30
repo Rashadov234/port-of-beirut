@@ -35,7 +35,7 @@ index.html                     Page shell, title and Google Fonts (Cairo)
 src/
   main.jsx                     Mounts <App /> and loads the stylesheet
   App.jsx                      Page layout: hero, four sections, footer
-  styles.css                   All styles (unchanged from the original page)
+  styles.css                   All styles, one section per component (class names kept from the original page)
 
   data/
     portData.js                Monthly figures + helpers (getValue, sumYear, yearToDate…)
@@ -77,10 +77,30 @@ src/
       MonthLog.jsx             Play / prev / next and the month bar strip
 ```
 
+## How it fits together
+
+- **Month index.** Every month is one number: 0 = January 2022, 12 = January 2023 … 55 = August 2026. `getValue(metric, monthIndex)` in `portData.js` returns the figure, or `null` if it is unpublished or out of range.
+- **Language.** `useLanguage()` gives each component the current text (`t`), plus helpers to fill `{placeholders}` (`fill`), pick from `{ en, ar }` pairs (`pick`) and name a month (`monthName`). Switching to Arabic sets `dir="rtl"` on `<html>`. The CSS uses logical properties, so the layout mirrors on its own.
+- **Styling.** Plain CSS in `styles.css`, with no CSS framework. The short class names (`.mh`, `.ycols`, `.seat`…) come from the original page. Each section of the stylesheet starts with a comment saying what its classes mean.
+- **Animation.** Entrance animations are CSS classes (`.sail`, `.drop`, `.drive`) given staggered delays by `useEntranceDelays`. With "reduce motion" switched on in the visitor's system, all animation is turned off (`utils/motion.js` and the end of `styles.css`).
+- **No back end.** Everything is static. `npm run build` writes plain HTML, CSS and JS to `dist/`.
+
 ## Updating the data
 
 All figures live in `src/data/portData.js` (`MONTHLY_DATA`). When a new month is published:
 
-1. Add the value to each metric's array for that year.
-2. Increase `MONTH_COUNT` (and `INITIAL_MONTH_INDEX` if you want the page to open on the new month).
-3. Update any text that quotes figures (hero stats in `Hero.jsx`, stamps and sentences in `translations.js`).
+1. Add the value to each metric's array for that year (`null` if a metric is not out yet).
+2. Increase `MONTH_COUNT`, and `INITIAL_MONTH_INDEX` if the page should open on the new month.
+
+Charts, the harbour, the manifest and the seats update by themselves. **This text quotes figures or dates and must be updated by hand:**
+
+| What | Where |
+|---|---|
+| Date range in the intro ("January 2022 to August 2026") and the source date | `translations.js`: `lede`, `source` (English and Arabic) |
+| Four hero figures | `Hero.jsx`: `HEADLINE_STATS`, labels `stat…` in `translations.js` |
+| Six flip stamps | `translations.js`: `KEY_FIGURES` |
+| Passenger sentences ("784 passengers…") | `translations.js`: `statPassengers`, `seatsTitle`, `seatsPrompt` |
+| Last, partial year in "The yard, year by year" | `YardByYear.jsx`: `PARTIAL_YEAR`, `PARTIAL_YEAR_MONTHS`; `translations.js`: `partialYear`, `yardComparisonPartial` |
+| Drawing scale (10 vessels per ship, 2,500 TEU per box…) | `harbourLayout.js` constants **and** the matching sentences in `translations.js` (`key…`, `inHarbourExplainer`, `yardIntro`) |
+
+**Adding a new year** (e.g. 2027) also needs: the year added to `YEARS` and to every metric in `MONTHLY_DATA`, and the column count of the yard changed in `styles.css` (`.ycols`, currently `repeat(5, …)`).

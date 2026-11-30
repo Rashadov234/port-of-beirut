@@ -17,7 +17,7 @@ export default function Hero() {
       <div className="wrap">
         <div className="top">
           <a href={DASHBOARD_URL}>{t.backToDashboard}</a>
-          <button className="pill" id="lang" type="button" onClick={toggleLanguage}>
+          <button className="pill" type="button" onClick={toggleLanguage}>
             {t.languageSwitch}
           </button>
         </div>

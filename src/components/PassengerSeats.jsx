@@ -32,7 +32,7 @@ export default function PassengerSeats() {
         <p className="hint">{t.seatsIntro}</p>
 
         <div className="card">
-          <div className={revealed ? 'seats go' : 'seats'} id="seats" ref={seatsRef}>
+          <div className={revealed ? 'seats go' : 'seats'} ref={seatsRef}>
             {YEARS.map((year, yearPosition) => (
               <div key={year} className="srow">
                 <span className="sy">{year}</span>
@@ -62,7 +62,7 @@ export default function PassengerSeats() {
               </div>
             ))}
           </div>
-          <p className="sread" id="sread" aria-live="polite">
+          <p className="sread" aria-live="polite">
             {readout}
           </p>
         </div>

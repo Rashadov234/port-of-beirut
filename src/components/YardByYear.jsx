@@ -35,7 +35,7 @@ export default function YardByYear() {
         <h2>{t.yardTitle}</h2>
         <p className="hint">{t.yardIntro}</p>
 
-        <div className="seg" id="seg">
+        <div className="seg">
           {FILTERS.map((option) => (
             <button
               key={option.labelKey}
@@ -50,7 +50,7 @@ export default function YardByYear() {
         </div>
 
         <div className="card yards">
-          <div className={columnsClass} id="ycols" ref={columnsRef}>
+          <div className={columnsClass} ref={columnsRef}>
             {YEARS.map((year) => (
               // Keyed by language too, so the boxes drop in again when the language changes.
               <YearColumn
@@ -61,7 +61,7 @@ export default function YardByYear() {
               />
             ))}
           </div>
-          <p className="ynote" id="ynote">
+          <p className="ynote">
             <YearSummary year={selectedYear} />
           </p>
         </div>

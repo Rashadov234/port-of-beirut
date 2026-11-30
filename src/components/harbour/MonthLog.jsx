@@ -25,21 +25,21 @@ export default function MonthLog({ monthIndex, barMetric, isPlaying, onTogglePla
   return (
     <div className="card log">
       <div className="logbar">
-        <button className="pill solid" id="play" type="button" onClick={onTogglePlay}>
+        <button className="pill solid" type="button" onClick={onTogglePlay}>
           {isPlaying ? t.pause : t.play}
         </button>
-        <button className="pill" id="prev" type="button" aria-label="Previous month" onClick={() => onStep(-1)}>
+        <button className="pill" type="button" aria-label={t.previousMonth} onClick={() => onStep(-1)}>
           {isArabic ? '›' : '‹'}
         </button>
-        <button className="pill" id="next" type="button" aria-label="Next month" onClick={() => onStep(1)}>
+        <button className="pill" type="button" aria-label={t.nextMonth} onClick={() => onStep(1)}>
           {isArabic ? '‹' : '›'}
         </button>
-        <span className="what" id="what">
+        <span className="what">
           {fill('barsShow', { metric: pick(METRIC_NAMES[barMetric]) })}
         </span>
       </div>
 
-      <div className="strip" id="strip" tabIndex={0} aria-label="Months" onKeyDown={handleStripKeyDown}>
+      <div className="strip" tabIndex={0} aria-label={t.monthStrip} onKeyDown={handleStripKeyDown}>
         {YEARS.map((year, yearPosition) => {
           const firstMonth = yearPosition * 12;
           const monthsInYear = Math.min(12, MONTH_COUNT - firstMonth);

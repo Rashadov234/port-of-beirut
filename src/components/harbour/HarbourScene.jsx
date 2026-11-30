@@ -50,15 +50,15 @@ export default function HarbourScene({ monthIndex, focusedMetric, onSelectMetric
     <svg
       ref={svgRef}
       id="sc"
-      // The viewBox below is only the starting value; useViewBoxZoom animates it afterwards.
-      viewBox="0 0 1200 600"
+      // Only the starting value; useViewBoxZoom animates the viewBox afterwards.
+      viewBox={FULL_VIEW_BOX.join(' ')}
       role="img"
       aria-labelledby="scd"
       className={focusedMetric ? 'z' : undefined}
       // Lets the CSS fade the other yard stack when one container type is opened.
       data-f={focusedMetric ?? ''}
     >
-      <desc id="scd">An illustrated Port of Beirut whose ships, containers, cars and lights change with the chosen month.</desc>
+      <desc id="scd">{t.sceneDescription}</desc>
       <SceneDefs />
 
       {/* Sky, sun and open sea */}
@@ -102,7 +102,7 @@ export default function HarbourScene({ monthIndex, focusedMetric, onSelectMetric
       {/* Container yard */}
       <ContainerStack id="yl" count={localBoxCount} originX={722} colour={LOCAL_BOX_COLOUR} />
       <ContainerStack id="yt" count={transhipBoxCount} originX={900} colour={TRANSHIP_BOX_COLOUR} />
-      <text id="yna" className="lb" x="865" y="440" visibility={localTeu == null ? 'visible' : 'hidden'}>
+      <text className="lb" x="865" y="440" visibility={localTeu == null ? 'visible' : 'hidden'}>
         {t.containerReportPending}
       </text>
       <text className="lb" x="803" y="494">

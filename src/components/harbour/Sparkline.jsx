@@ -20,7 +20,7 @@ export default function Sparkline({ metric, monthIndex, label, onSelectMonth }) 
   };
 
   return (
-    <div className="fig" id="spk" role="img" aria-label={label} ref={containerRef} onClick={handleClick}>
+    <div className="fig" role="img" aria-label={label} ref={containerRef} onClick={handleClick}>
       {width > 0 && <SparklineChart metric={metric} monthIndex={monthIndex} width={width} height={height} />}
     </div>
   );

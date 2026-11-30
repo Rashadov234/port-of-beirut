@@ -18,7 +18,7 @@ export default function Hotspots({ onSelect }) {
   };
 
   return (
-    <g id="hots">
+    <g>
       {METRICS.map((metric) => {
         const [x, y] = HOTSPOTS[metric].position;
         return (

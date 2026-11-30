@@ -43,7 +43,7 @@ export default function CargoShip({ goods }) {
         <path d="M-13 0H13M17-10V10M17-10H27M17 0H25M17 10H27" />
       </g>
 
-      <g id="deck">
+      <g>
         {DECK_CONTAINERS.map((box, i) => (
           <rect key={i} x={box.x} y={box.y} width="28" height="12" fill={box.fill} className="bx" />
         ))}

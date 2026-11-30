@@ -36,6 +36,12 @@ export const TRANSLATIONS = {
     sparkHint: 'Tap the line to jump to a month.',
     barsShow: 'Bars show: {metric}',
 
+    // Screen-reader labels
+    previousMonth: 'Previous month',
+    nextMonth: 'Next month',
+    monthStrip: 'Months',
+    sceneDescription: 'An illustrated Port of Beirut whose ships, containers, cars and lights change with the chosen month.',
+
     // Month log legend
     keyLocal: 'Local containers',
     keyTranship: 'Transshipment',
@@ -117,6 +123,11 @@ export const TRANSLATIONS = {
     inHarbour: 'في المرفأ',
     sparkHint: 'اضغط على الخطّ للانتقال إلى شهر.',
     barsShow: 'الأعمدة تُظهر: {metric}',
+
+    previousMonth: 'الشهر السابق',
+    nextMonth: 'الشهر التالي',
+    monthStrip: 'الأشهر',
+    sceneDescription: 'رسم لمرفأ بيروت تتغيّر فيه البواخر والحاويات والسيارات والأضواء بحسب الشهر المختار.',
 
     keyLocal: 'حاويات محلية',
     keyTranship: 'حاويات عابرة',
@@ -227,8 +238,8 @@ export const KEY_FIGURES = [
     figure: '+29.2%',
     label: { en: 'in transshipment, the port’s fastest-growing line', ar: 'في الحاويات العابرة، أسرع خطوط المرفأ نموًّا' },
     detail: {
-      en: '149,086 TEU in Jan–Jul 2026 against 115,362: containers that never enter the Lebanese market, moving from one ship to another.',
-      ar: '149,086 حاوية نمطية بين كانون الثاني وتموز 2026 مقابل 115,362: حاويات لا تدخل السوق اللبنانية، بل تنتقل من باخرة إلى أخرى.',
+      en: '149,087 TEU in Jan–Jul 2026 against 115,362: containers that never enter the Lebanese market, moving from one ship to another.',
+      ar: '149,087 حاوية نمطية بين كانون الثاني وتموز 2026 مقابل 115,362: حاويات لا تدخل السوق اللبنانية، بل تنتقل من باخرة إلى أخرى.',
     },
   },
   {

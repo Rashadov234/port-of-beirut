@@ -15,6 +15,8 @@ function seededRandom(seed) {
 const SKYLINE_START_X = 556;
 const SKYLINE_END_X = 1196;
 const GROUND_Y = 330;
+/** Lowest row of windows stops this far above the ground. */
+const WINDOW_BOTTOM_MARGIN = 8;
 const WINDOW_CHANCE = 0.38;
 
 /** Returns the rectangles to draw, in drawing order (each building followed by its windows). */
@@ -27,7 +29,7 @@ function generateSkyline() {
     const height = Math.floor(26 + random() * 72);
     rects.push({ x, y: GROUND_Y - height, width: width - 4, height, fill: 'var(--bld)' });
 
-    for (let windowY = GROUND_Y - height + 6; windowY < 322; windowY += 10) {
+    for (let windowY = GROUND_Y - height + 6; windowY < GROUND_Y - WINDOW_BOTTOM_MARGIN;windowY += 10) {
       for (let windowX = x + 4; windowX < x + width - 9; windowX += 8) {
         if (random() < WINDOW_CHANCE) {
           rects.push({ x: windowX, y: windowY, width: 3, height: 4, fill: 'var(--win)' });
@@ -44,7 +46,7 @@ const SKYLINE = generateSkyline();
 
 export default function City() {
   return (
-    <g id="city">
+    <g>
       {SKYLINE.map((rect, i) => (
         <rect key={i} {...rect} />
       ))}

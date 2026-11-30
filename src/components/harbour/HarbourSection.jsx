@@ -71,10 +71,10 @@ export default function HarbourSection() {
               <HarbourScene monthIndex={monthIndex} focusedMetric={focusedMetric} onSelectMetric={setFocusedMetric} />
             </div>
             <p className="panhint">{t.panHint}</p>
-            <div className="mtag" id="mtag">
+            <div className="mtag">
               {monthName(monthIndex)}
             </div>
-            <button className="pill back" id="back" type="button" hidden={!focusedMetric} onClick={zoomOut}>
+            <button className="pill back" type="button" hidden={!focusedMetric} onClick={zoomOut}>
               {t.wholeHarbour}
             </button>
           </div>
