@@ -1,10 +1,14 @@
 import { useState } from 'react';
-import { KEY_FIGURES } from '../i18n/translations';
+import { STAMPS } from '../data/portData';
 import { useLanguage } from '../i18n/LanguageContext';
 
-/** "Six figures worth stamping": cards that flip over on click to show the detail. */
+/**
+ * "Six figures worth stamping": cards that flip over on click to show the detail.
+ * The stamps and the title come from the port JSON; no stamps, no section.
+ */
 export default function KeyFigureStamps() {
   const { t } = useLanguage();
+  if (STAMPS.length === 0) return null;
 
   return (
     <section className="band" style={{ paddingTop: 0 }}>
@@ -12,7 +16,7 @@ export default function KeyFigureStamps() {
         <h2>{t.stampsTitle}</h2>
         <p className="hint">{t.stampsIntro}</p>
         <div className="stamps">
-          {KEY_FIGURES.map((figure, i) => (
+          {STAMPS.map((figure, i) => (
             <Stamp key={i} figure={figure} />
           ))}
         </div>

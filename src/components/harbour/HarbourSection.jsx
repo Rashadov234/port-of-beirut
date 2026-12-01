@@ -1,10 +1,13 @@
 import { useCallback, useEffect, useState } from 'react';
-import { INITIAL_MONTH_INDEX, LAST_MONTH_INDEX } from '../../data/portData';
+import { INITIAL_MONTH_INDEX, LAST_MONTH_INDEX, METRICS, hasMetric } from '../../data/portData';
 import { PLAY_STEP_MS } from '../../data/harbourLayout';
 import { useLanguage } from '../../i18n/LanguageContext';
 import HarbourScene from './HarbourScene';
 import Manifest from './Manifest';
 import MonthLog from './MonthLog';
+
+/** Metric shown by the month bars while no metric is opened. */
+const DEFAULT_BAR_METRIC = hasMetric('teuTotal') ? 'teuTotal' : METRICS[0];
 
 /** Keeps a month index inside the series (0 to LAST_MONTH_INDEX). */
 const clampMonth = (index) => Math.max(0, Math.min(LAST_MONTH_INDEX, index));
@@ -90,7 +93,7 @@ export default function HarbourSection() {
 
         <MonthLog
           monthIndex={monthIndex}
-          barMetric={focusedMetric || 'teuTotal'}
+          barMetric={focusedMetric || DEFAULT_BAR_METRIC}
           isPlaying={isPlaying}
           onTogglePlay={togglePlay}
           onStep={(direction) => jumpToMonth(monthIndex + direction)}

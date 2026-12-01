@@ -1,15 +1,21 @@
 import { useRef, useState } from 'react';
-import { MONTH_COUNT, YEARS, getValue, monthIndexOf } from '../data/portData';
+import { MONTH_COUNT, YEARS, getValue, hasMetric, monthIndexOf } from '../data/portData';
 import { useLanguage } from '../i18n/LanguageContext';
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
 import { classNames } from '../utils/classNames';
 
 /**
- * "784 passengers. Then, silence.": a waiting room with one seat per month.
+ * The passenger seats section (for Beirut: "784 passengers. Then, silence."): a waiting room with one seat per month.
  * Seats glow in the months the passenger terminal had anyone. Clicking a
  * seat reads out that month below the grid.
+ * Title, intro and prompt come from the port JSON. Not shown for a port
+ * without passenger figures.
  */
 export default function PassengerSeats() {
+  return hasMetric('passengers') ? <SeatsSection /> : null;
+}
+
+function SeatsSection() {
   const { t, fill, monthName } = useLanguage();
   const [pickedMonth, setPickedMonth] = useState(null);
   const seatsRef = useRef(null);

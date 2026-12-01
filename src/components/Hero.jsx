@@ -1,19 +1,13 @@
+import { HEADLINE_STATS } from '../data/portData';
 import { useLanguage } from '../i18n/LanguageContext';
 
 /**
- * Headline figures for 2025 (labels come from the translations).
- * Typed in by hand: update them when the data changes (see README).
+ * Navy banner at the top: title, intro paragraph and the headline figures.
+ * Title and intro come from the port JSON ("text"); each figure is computed
+ * from the data and labelled from "headlineStats".
  */
-const HEADLINE_STATS = [
-  { value: '944,242', labelKey: 'statContainers' },
-  { value: '2,042', labelKey: 'statVessels' },
-  { value: '7,807', labelKey: 'statGoods' },
-  { value: '784', labelKey: 'statPassengers' },
-];
-
-/** Navy banner at the top: title, intro paragraph and four headline figures. */
 export default function Hero() {
-  const { t } = useLanguage();
+  const { t, pick } = useLanguage();
 
   return (
     <header className="hero">
@@ -24,10 +18,10 @@ export default function Hero() {
             <p className="lede">{t.lede}</p>
           </div>
           <div className="hs">
-            {HEADLINE_STATS.map((stat) => (
-              <div key={stat.labelKey}>
+            {HEADLINE_STATS.map((stat, i) => (
+              <div key={i}>
                 <b>{stat.value}</b>
-                <span>{t[stat.labelKey]}</span>
+                <span>{pick(stat.label)}</span>
               </div>
             ))}
           </div>

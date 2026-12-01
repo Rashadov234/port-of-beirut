@@ -1,14 +1,6 @@
 import { useRef } from 'react';
-import { getValue } from '../../data/portData';
-import {
-  CARS_PER_CAR,
-  FULL_VIEW_BOX,
-  HOTSPOTS,
-  LOCAL_BOX_COLOUR,
-  TEU_PER_YARD_BOX,
-  TRANSHIP_BOX_COLOUR,
-  VESSELS_PER_SHIP,
-} from '../../data/harbourLayout';
+import { HAS_CONTAINERS, HAS_CONTAINER_SPLIT, SCALES, getValue, hasMetric } from '../../data/portData';
+import { FULL_VIEW_BOX, HOTSPOTS, LOCAL_BOX_COLOUR, TRANSHIP_BOX_COLOUR } from '../../data/harbourLayout';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { useViewBoxZoom } from '../../hooks/useViewBoxZoom';
 import SceneDefs from './SceneDefs';
@@ -21,9 +13,15 @@ import { CarPark, ContainerStack, Fleet } from './MonthlyItems';
 
 const WAVE_PATH = 'q20-6 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0';
 
+/** Number of drawn items for a figure (e.g. ships for vessel calls); 0 when unpublished. */
+const itemCount = (value, perItem) => (value == null ? 0 : Math.round(value / perItem));
+
 /**
  * The illustrated harbour for one month. Elements are drawn back to front,
  * so the order of the blocks below matters.
+ *
+ * Parts tied to a metric the port does not publish are left out
+ * (small ships, yard stacks, car park, terminal lights).
  *
  * - focusedMetric: the opened metric (camera zooms to it), or null for the whole harbour.
  * - onSelectMetric: called when a hotspot is clicked.
@@ -34,17 +32,9 @@ export default function HarbourScene({ monthIndex, focusedMetric, onSelectMetric
 
   useViewBoxZoom(svgRef, focusedMetric ? HOTSPOTS[focusedMetric].zoomViewBox : FULL_VIEW_BOX);
 
-  const vessels = getValue('vessels', monthIndex);
-  const goods = getValue('goods', monthIndex);
-  const localTeu = getValue('teuLocal', monthIndex);
-  const transhipTeu = getValue('teuTranship', monthIndex);
-  const cars = getValue('cars', monthIndex);
-  const passengers = getValue('passengers', monthIndex);
-
-  const shipCount = Math.round((vessels ?? 0) / VESSELS_PER_SHIP);
-  const localBoxCount = localTeu == null ? 0 : Math.round(localTeu / TEU_PER_YARD_BOX);
-  const transhipBoxCount = transhipTeu == null ? 0 : Math.round(transhipTeu / TEU_PER_YARD_BOX);
-  const carCount = Math.round((cars ?? 0) / CARS_PER_CAR);
+  // Yard: local + transshipment stacks when split, otherwise one stack of all containers.
+  const localTeu = getValue(HAS_CONTAINER_SPLIT ? 'teuLocal' : 'teuTotal', monthIndex);
+  const transhipTeu = HAS_CONTAINER_SPLIT ? getValue('teuTranship', monthIndex) : null;
 
   return (
     <svg
@@ -71,7 +61,7 @@ export default function HarbourScene({ monthIndex, focusedMetric, onSelectMetric
       </g>
 
       {/* Vessels on the horizon */}
-      <Fleet count={shipCount} />
+      {hasMetric('vessels') && <Fleet count={itemCount(getValue('vessels', monthIndex), SCALES.vesselsPerShip)} />}
 
       {/* Breakwater with its lighthouse */}
       <rect x="0" y="254" width="480" height="8" rx="4" fill="var(--quay)" />
@@ -93,31 +83,46 @@ export default function HarbourScene({ monthIndex, focusedMetric, onSelectMetric
       <rect x="898" y="472" width="112" height="5" rx="2" fill="var(--quay2)" />
 
       {/* Cargo ship, then the water in front of it so the hull can sink */}
-      <CargoShip goods={goods} />
+      <CargoShip goods={getValue('goods', monthIndex)} />
       <path d="M0 400H532V600H0Z" fill="url(#gSea)" />
       <path d="M96 400H532" stroke="#fff" strokeWidth="3" opacity=".55" />
 
       <QuayCranes />
 
       {/* Container yard */}
-      <ContainerStack id="yl" count={localBoxCount} originX={722} colour={LOCAL_BOX_COLOUR} />
-      <ContainerStack id="yt" count={transhipBoxCount} originX={900} colour={TRANSHIP_BOX_COLOUR} />
-      <text className="lb" x="865" y="440" visibility={localTeu == null ? 'visible' : 'hidden'}>
-        {t.containerReportPending}
-      </text>
-      <text className="lb" x="803" y="494">
-        {t.labelLocal}
-      </text>
-      <text className="lb" x="954" y="494">
-        {t.labelTranship}
-      </text>
+      {HAS_CONTAINERS && (
+        <>
+          <ContainerStack id="yl" count={itemCount(localTeu, SCALES.teuPerYardBox)} originX={722} colour={LOCAL_BOX_COLOUR} />
+          {HAS_CONTAINER_SPLIT && (
+            <ContainerStack id="yt" count={itemCount(transhipTeu, SCALES.teuPerYardBox)} originX={900} colour={TRANSHIP_BOX_COLOUR} />
+          )}
+          <text className="lb" x="865" y="440" visibility={localTeu == null ? 'visible' : 'hidden'}>
+            {t.containerReportPending}
+          </text>
+          <text className="lb" x="803" y="494">
+            {HAS_CONTAINER_SPLIT ? t.labelLocal : t.labelContainers}
+          </text>
+          {HAS_CONTAINER_SPLIT && (
+            <text className="lb" x="954" y="494">
+              {t.labelTranship}
+            </text>
+          )}
+        </>
+      )}
 
-      <PassengerTerminal hasPassengers={passengers > 0} />
+      <PassengerTerminal
+        showsPassengers={hasMetric('passengers')}
+        hasPassengers={getValue('passengers', monthIndex) > 0}
+      />
 
-      <CarPark count={carCount} />
-      <text className="lb" x="1110" y="530">
-        {t.labelCarPark}
-      </text>
+      {hasMetric('cars') && (
+        <>
+          <CarPark count={itemCount(getValue('cars', monthIndex), SCALES.carsPerCar)} />
+          <text className="lb" x="1110" y="530">
+            {t.labelCarPark}
+          </text>
+        </>
+      )}
 
       <Hotspots onSelect={onSelectMetric} />
     </svg>

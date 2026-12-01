@@ -646,9 +646,9 @@ dd {
 
 .yards { padding: clamp(14px, 2.5vw, 28px); }
 
+/* One column per data year: grid-template-columns is set inline by YardByYear.jsx */
 .ycols {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: clamp(8px, 2.4vw, 28px);
   align-items: end;
 }

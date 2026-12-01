@@ -1,6 +1,6 @@
 import { METRICS, getValue, recordMonthIndex, yearToDate } from '../../data/portData';
 import { HOTSPOTS } from '../../data/harbourLayout';
-import { METRIC_NAMES, METRIC_NOTES, METRIC_UNITS } from '../../i18n/translations';
+import { METRIC_NAMES, METRIC_UNITS } from '../../i18n/translations';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { formatNumber, percentChange } from '../../utils/format';
 import ChangeBadge from '../ChangeBadge';
@@ -75,13 +75,13 @@ function MetricDetail({ metric, monthIndex, onClose, onSelectMonth }) {
   const ytd = yearToDate(metric, monthIndex);
   const record = recordMonthIndex(metric);
   const name = pick(METRIC_NAMES[metric]);
-  const note = METRIC_NOTES[metric];
+  const note = t.metricNotes[metric];
 
   return (
     <>
       <ManifestHeader title={`${HOTSPOTS[metric].icon} ${name}`} monthIndex={monthIndex} />
       <div className="mb">
-        {note && <p className="note">{pick(note)}</p>}
+        {note && <p className="note">{note}</p>}
 
         <div className="big">
           {value == null ? (

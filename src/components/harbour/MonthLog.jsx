@@ -1,4 +1,13 @@
-import { MONTH_COUNT, YEARS, getValue, monthIndexOf, seriesMax } from '../../data/portData';
+import {
+  HAS_CONTAINERS,
+  HAS_CONTAINER_SPLIT,
+  MONTH_COUNT,
+  YEARS,
+  getValue,
+  hasMetric,
+  monthIndexOf,
+  seriesMax,
+} from '../../data/portData';
 import { METRIC_NAMES } from '../../i18n/translations';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { classNames } from '../../utils/classNames';
@@ -73,18 +82,23 @@ export default function MonthLog({ monthIndex, barMetric, isPlaying, onTogglePla
         })}
       </div>
 
+      {/* Legend: only for the parts of the drawing this port has */}
       <div className="key">
-        <span>
-          <i className="sw" style={{ background: 'var(--accent)' }} />
-          <b>{t.keyLocal}</b>
-        </span>
-        <span>
-          <i className="sw" style={{ background: 'var(--ts)' }} />
-          <b>{t.keyTranship}</b>
-        </span>
-        <span>{t.keyShip}</span>
-        <span>{t.keyCar}</span>
-        <span>{t.keyBox}</span>
+        {HAS_CONTAINER_SPLIT && (
+          <>
+            <span>
+              <i className="sw" style={{ background: 'var(--accent)' }} />
+              <b>{t.keyLocal}</b>
+            </span>
+            <span>
+              <i className="sw" style={{ background: 'var(--ts)' }} />
+              <b>{t.keyTranship}</b>
+            </span>
+          </>
+        )}
+        {hasMetric('vessels') && <span>{t.keyShip}</span>}
+        {hasMetric('cars') && <span>{t.keyCar}</span>}
+        {HAS_CONTAINERS && <span>{t.keyBox}</span>}
       </div>
     </div>
   );

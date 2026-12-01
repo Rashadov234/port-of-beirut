@@ -1,5 +1,5 @@
 /**
- * The Beirut skyline behind the port: a row of buildings with lit windows.
+ * The city skyline behind the port (the same for every port): a row of buildings with lit windows.
  * It is generated from a fixed seed, so it looks the same on every visit.
  */
 

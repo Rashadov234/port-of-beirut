@@ -1,10 +1,5 @@
-import {
-  DECK_CONTAINER_COLOURS,
-  GOODS_FLOAT_LIGHTEST,
-  GOODS_FLOAT_RANGE,
-  SHIP_MAX_SINK,
-  SHIP_REST_POSITION,
-} from '../../data/harbourLayout';
+import { DECK_CONTAINER_COLOURS, SHIP_MAX_SINK, SHIP_REST_POSITION } from '../../data/harbourLayout';
+import { SCALES } from '../../data/portData';
 
 /** Containers stacked on deck: 10 columns, 1 to 3 high, in a fixed pattern. */
 const DECK_CONTAINERS = [];
@@ -19,9 +14,14 @@ for (let column = 0; column < 10; column++) {
   }
 }
 
-/** How far the ship sinks (0 to SHIP_MAX_SINK) for a month's goods tonnage. */
+/**
+ * How far the ship sinks (0 to SHIP_MAX_SINK) for a month's goods tonnage,
+ * between the port's goodsLightest and goodsHeaviest scales.
+ * No figure (unpublished, or a port without goods figures) = floats highest.
+ */
 function sinkDepth(goodsThousandTonnes) {
-  const load = ((goodsThousandTonnes ?? GOODS_FLOAT_LIGHTEST) - GOODS_FLOAT_LIGHTEST) / GOODS_FLOAT_RANGE;
+  const { goodsLightest, goodsHeaviest } = SCALES;
+  const load = ((goodsThousandTonnes ?? goodsLightest) - goodsLightest) / (goodsHeaviest - goodsLightest);
   return Math.max(0, Math.min(1, load)) * SHIP_MAX_SINK;
 }
 

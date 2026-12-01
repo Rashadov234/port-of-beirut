@@ -1,6 +1,9 @@
 /**
- * Where things sit in the harbour drawing (SVG units, viewBox 0 0 1200 600)
- * and how many real-world units each drawn item stands for.
+ * Where things sit in the harbour drawing (SVG units, viewBox 0 0 1200 600),
+ * its colours and its timings. The same for every port.
+ *
+ * How many real-world units each drawn item stands for depends on the port's
+ * figures, so those scales live in the port JSON (settings.scales).
  */
 
 export const FULL_VIEW_BOX = [0, 0, 1200, 600];
@@ -20,20 +23,10 @@ export const HOTSPOTS = {
   cars: { icon: '🚗', position: [1160, 548], zoomViewBox: [930, 410, 270, 135] },
 };
 
-/** Scale of the harbour drawing. */
-export const VESSELS_PER_SHIP = 10;
-export const TEU_PER_YARD_BOX = 2500;
-export const CARS_PER_CAR = 250;
-
-/** Scale of the "yard by year" section. */
-export const TEU_PER_YEAR_BOX = 10000;
-
 /**
- * The big cargo ship sinks with the month's goods tonnage:
- * at 350 thousand tonnes or less it floats highest, at 1,000 or more it sits 24 units lower.
+ * The big cargo ship sinks with the month's goods tonnage, by up to this many units:
+ * from settings.scales.goodsLightest (floats highest) to goodsHeaviest (sits lowest).
  */
-export const GOODS_FLOAT_LIGHTEST = 350;
-export const GOODS_FLOAT_RANGE = 650;
 export const SHIP_MAX_SINK = 24;
 export const SHIP_REST_POSITION = { x: 110, y: 345 };
 

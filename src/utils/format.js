@@ -15,7 +15,10 @@ export function formatPercent(percent) {
   return (percent >= 0 ? '+' : '−') + Math.abs(percent).toFixed(1) + '%';
 }
 
-/** fillTemplate('{year} so far', { year: 2026 }) → "2026 so far" */
+/**
+ * fillTemplate('{year} so far', { year: 2026 }) → "2026 so far"
+ * Placeholders without a value are left as they are, so a text can be filled in two steps.
+ */
 export function fillTemplate(template, values) {
-  return template.replace(/\{(\w+)\}/g, (_, name) => values[name]);
+  return template.replace(/\{(\w+)\}/g, (match, name) => (name in values ? values[name] : match));
 }
