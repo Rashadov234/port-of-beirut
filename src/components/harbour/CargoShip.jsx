@@ -37,12 +37,6 @@ export default function CargoShip({ goods }) {
       <path d="M21 38H420L412 72H38Z" fill="#c62828" />
       <path d="M0 -4L430 0" stroke="#fff" strokeWidth="3" />
 
-      {/* Plimsoll load line painted on the hull */}
-      <g transform="translate(200 26)" stroke="#fff" strokeWidth="2" fill="none">
-        <circle r="8" />
-        <path d="M-13 0H13M17-10V10M17-10H27M17 0H25M17 10H27" />
-      </g>
-
       <g>
         {DECK_CONTAINERS.map((box, i) => (
           <rect key={i} x={box.x} y={box.y} width="28" height="12" fill={box.fill} className="bx" />
