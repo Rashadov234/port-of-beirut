@@ -16,6 +16,13 @@ const FILTERS = [
   { className: 'ft', labelKey: 'filterTranship' },
 ];
 
+/** The figure above each column: local only, transshipment only, or both added up. */
+function columnTotal(filter, local, tranship) {
+  if (filter === 'fl') return local;
+  if (filter === 'ft') return tranship;
+  return local + tranship;
+}
+
 /**
  * "The yard, year by year": one column of boxes per year (teal = local,
  * amber = transshipment), a filter, and a sentence about the selected year.
@@ -56,6 +63,7 @@ export default function YardByYear() {
               <YearColumn
                 key={`${lang}-${year}`}
                 year={year}
+                filter={filter}
                 isSelected={year === selectedYear}
                 onSelect={() => setSelectedYear(year)}
               />
@@ -70,7 +78,7 @@ export default function YardByYear() {
   );
 }
 
-function YearColumn({ year, isSelected, onSelect }) {
+function YearColumn({ year, filter, isSelected, onSelect }) {
   const { t } = useLanguage();
   const local = sumYear('teuLocal', year);
   const tranship = sumYear('teuTranship', year);
@@ -79,7 +87,7 @@ function YearColumn({ year, isSelected, onSelect }) {
 
   return (
     <button className={`ycol${isSelected ? ' on' : ''}`} type="button" aria-pressed={isSelected} onClick={onSelect}>
-      <span className="yt">{formatNumber(local + tranship)}</span>
+      <span className="yt">{formatNumber(columnTotal(filter, local, tranship))}</span>
       <span className="stk">
         {Array.from({ length: localBoxes + transhipBoxes }, (_, i) => (
           // --d staggers each box's drop animation.
