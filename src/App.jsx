@@ -4,11 +4,15 @@ import HarbourSection from './components/harbour/HarbourSection';
 import YardByYear from './components/YardByYear';
 import KeyFigureStamps from './components/KeyFigureStamps';
 import PassengerSeats from './components/PassengerSeats';
-import Footer from './components/Footer';
 
+/**
+ * The whole page, top to bottom. The site's own header and footer are not part
+ * of this project; they are added around it on the live site.
+ */
 export default function App() {
   return (
-    <LanguageProvider>
+    // 'en' for the English page, 'ar' for the Arabic page (right-to-left).
+    <LanguageProvider lang="en">
       <Hero />
       <main>
         <HarbourSection />
@@ -16,7 +20,6 @@ export default function App() {
         <KeyFigureStamps />
         <PassengerSeats />
       </main>
-      <Footer />
     </LanguageProvider>
   );
 }

@@ -33,10 +33,12 @@ export default function CargoShip({ goods }) {
 
   return (
     <g id="bigship" transform={`translate(${x} ${y})`} style={style}>
+      {/* Hull: navy topsides, red below the waterline, white deck edge */}
       <path d="M0 -4L430 0 412 72H38Z" fill="#1e3a5f" />
       <path d="M21 38H420L412 72H38Z" fill="#c62828" />
       <path d="M0 -4L430 0" stroke="#fff" strokeWidth="3" />
 
+      {/* Containers on deck */}
       <g>
         {DECK_CONTAINERS.map((box, i) => (
           <rect key={i} x={box.x} y={box.y} width="28" height="12" fill={box.fill} className="bx" />

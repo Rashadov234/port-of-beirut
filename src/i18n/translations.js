@@ -88,10 +88,6 @@ export const TRANSLATIONS = {
     seatsPrompt: 'Tap a seat. Only three ever lit up: December 2022, January 2023 and April 2023. That is 784 passengers in all, and not one since.',
     seatEmpty: '{month}: no passengers.',
     seatFilled: '{month}: {count} passengers.',
-
-    // Footer
-    source: 'Source: Port of Beirut, CAMALL reports issued 4 November 2026. Compiled by the Gherbal Initiative.',
-    sourceLink: 'See the original dashboard',
   },
 
   ar: {
@@ -167,9 +163,6 @@ export const TRANSLATIONS = {
     seatsPrompt: 'اضغط على مقعد. ثلاثة مقاعد فقط أضاءت: كانون الأول 2022، كانون الثاني 2023 ونيسان 2023. أي 784 راكبًا في المجموع، ولا أحد بعدها.',
     seatEmpty: '{month}: لا ركّاب.',
     seatFilled: '{month}: {count} راكبًا.',
-
-    source: 'المصدر: مرفأ بيروت، تقارير CAMALL الصادرة في 4 تشرين الثاني 2026. جمعتها مبادرة غربال.',
-    sourceLink: 'الاطّلاع على لوحة البيانات الأصلية',
   },
 };
 

@@ -71,8 +71,6 @@ export const INITIAL_MONTH_INDEX = 54;
 /** Order of the metrics in the manifest and of the hotspots in the harbour. */
 export const METRICS = ['vessels', 'teuTotal', 'teuLocal', 'teuTranship', 'goods', 'cars', 'passengers'];
 
-export const DASHBOARD_URL = 'https://elgherbal.org/en/dashboards/port';
-
 export const yearOfMonthIndex = (monthIndex) => YEARS[Math.floor(monthIndex / 12)];
 export const monthOfMonthIndex = (monthIndex) => monthIndex % 12;
 export const monthIndexOf = (year, month) => (year - YEARS[0]) * 12 + month;

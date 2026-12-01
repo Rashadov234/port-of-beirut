@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
-import { MONTH_COUNT, YEARS, getValue } from '../data/portData';
+import { useRef, useState } from 'react';
+import { MONTH_COUNT, YEARS, getValue, monthIndexOf } from '../data/portData';
 import { useLanguage } from '../i18n/LanguageContext';
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
+import { classNames } from '../utils/classNames';
 
 /**
  * "784 passengers. Then, silence.": a waiting room with one seat per month.
@@ -9,14 +10,12 @@ import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
  * seat reads out that month below the grid.
  */
 export default function PassengerSeats() {
-  const { t, lang, fill, monthName } = useLanguage();
+  const { t, fill, monthName } = useLanguage();
   const [pickedMonth, setPickedMonth] = useState(null);
   const seatsRef = useRef(null);
   const revealed = useRevealOnScroll(seatsRef);
 
-  // Changing language clears the selection and shows the opening prompt again.
-  useEffect(() => setPickedMonth(null), [lang]);
-
+  // The sentence under the seats: the opening prompt, or the picked month.
   let readout = t.seatsPrompt;
   if (pickedMonth != null) {
     const passengers = getValue('passengers', pickedMonth);
@@ -32,30 +31,28 @@ export default function PassengerSeats() {
         <p className="hint">{t.seatsIntro}</p>
 
         <div className="card">
-          <div className={revealed ? 'seats go' : 'seats'} ref={seatsRef}>
-            {YEARS.map((year, yearPosition) => (
+          {/* 'go' starts the seats' fade-in once they scroll into view */}
+          <div className={classNames('seats', revealed && 'go')} ref={seatsRef}>
+            {YEARS.map((year) => (
               <div key={year} className="srow">
                 <span className="sy">{year}</span>
                 {Array.from({ length: 12 }, (_, month) => {
-                  const index = yearPosition * 12 + month;
-                  // Keyed by language too, so the seats fade in again when the language changes.
-                  const key = `${lang}-${index}`;
+                  const index = monthIndexOf(year, month);
 
                   // Months after the end of the series are empty placeholders.
-                  if (index >= MONTH_COUNT) return <span key={key} className="seat off" aria-hidden="true" />;
+                  if (index >= MONTH_COUNT) return <span key={index} className="seat off" aria-hidden="true" />;
 
                   const passengers = getValue('passengers', index);
-                  const className = ['seat', passengers && 'lit', index === pickedMonth && 'pk'].filter(Boolean).join(' ');
                   return (
                     <button
-                      key={key}
-                      className={className}
+                      key={index}
+                      className={classNames('seat', passengers && 'lit', index === pickedMonth && 'pk')}
                       type="button"
-                      style={{ '--d': index }}
+                      style={{ '--d': index }} // staggers the fade-in
                       aria-label={`${monthName(index)}: ${passengers}`}
                       onClick={() => setPickedMonth(index)}
                     >
-                      {passengers ? passengers : ''}
+                      {passengers || ''}
                     </button>
                   );
                 })}

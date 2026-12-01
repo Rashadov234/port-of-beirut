@@ -6,6 +6,7 @@ import HarbourScene from './HarbourScene';
 import Manifest from './Manifest';
 import MonthLog from './MonthLog';
 
+/** Keeps a month index inside the series (0 to LAST_MONTH_INDEX). */
 const clampMonth = (index) => Math.max(0, Math.min(LAST_MONTH_INDEX, index));
 
 /**
@@ -67,13 +68,12 @@ export default function HarbourSection() {
 
         <div className="stage">
           <div className="card scene">
+            {/* On phones the drawing keeps a minimum width and scrolls sideways */}
             <div className="pan">
               <HarbourScene monthIndex={monthIndex} focusedMetric={focusedMetric} onSelectMetric={setFocusedMetric} />
             </div>
             <p className="panhint">{t.panHint}</p>
-            <div className="mtag">
-              {monthName(monthIndex)}
-            </div>
+            <div className="mtag">{monthName(monthIndex)}</div>
             <button className="pill back" type="button" hidden={!focusedMetric} onClick={zoomOut}>
               {t.wholeHarbour}
             </button>

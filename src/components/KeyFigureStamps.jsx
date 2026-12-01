@@ -4,7 +4,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 
 /** "Six figures worth stamping": cards that flip over on click to show the detail. */
 export default function KeyFigureStamps() {
-  const { t, lang } = useLanguage();
+  const { t } = useLanguage();
 
   return (
     <section className="band" style={{ paddingTop: 0 }}>
@@ -13,8 +13,7 @@ export default function KeyFigureStamps() {
         <p className="hint">{t.stampsIntro}</p>
         <div className="stamps">
           {KEY_FIGURES.map((figure, i) => (
-            // Keyed by language too, so every stamp turns face-up again when the language changes.
-            <Stamp key={`${lang}-${i}`} figure={figure} />
+            <Stamp key={i} figure={figure} />
           ))}
         </div>
       </div>
@@ -22,6 +21,7 @@ export default function KeyFigureStamps() {
   );
 }
 
+/** One stamp: icon, figure and label on the front; the detail on the back. Click to flip. */
 function Stamp({ figure }) {
   const { pick } = useLanguage();
   const [isFlipped, setIsFlipped] = useState(false);

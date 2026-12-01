@@ -3,13 +3,20 @@ import { YEARS, sumYear } from '../data/portData';
 import { TEU_PER_YEAR_BOX } from '../data/harbourLayout';
 import { useLanguage } from '../i18n/LanguageContext';
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
+import { classNames } from '../utils/classNames';
 import { formatNumber, formatPercent, percentChange } from '../utils/format';
 
-/** The latest year only has January to July published. */
+/** The latest year only has January to July container figures published. */
 const PARTIAL_YEAR = 2026;
 const PARTIAL_YEAR_MONTHS = 7;
 
-/** Filter buttons. `className` is added to the columns to fade the other box type. */
+/** Year selected when the page opens: the last complete year. */
+const INITIAL_YEAR = 2025;
+
+/**
+ * Filter buttons. `className` is added to the columns and the CSS fades the
+ * other box type: 'fl' = local only, 'ft' = transshipment only, '' = all boxes.
+ */
 const FILTERS = [
   { className: '', labelKey: 'filterAll' },
   { className: 'fl', labelKey: 'filterLocal' },
@@ -28,13 +35,14 @@ function columnTotal(filter, local, tranship) {
  * amber = transshipment), a filter, and a sentence about the selected year.
  */
 export default function YardByYear() {
-  const { t, lang } = useLanguage();
-  const [selectedYear, setSelectedYear] = useState(2025);
+  const { t } = useLanguage();
+  const [selectedYear, setSelectedYear] = useState(INITIAL_YEAR);
   const [filter, setFilter] = useState('');
   const columnsRef = useRef(null);
   const revealed = useRevealOnScroll(columnsRef);
 
-  const columnsClass = ['ycols', revealed && 'go', filter].filter(Boolean).join(' ');
+  // 'go' starts the box-drop animation once the columns scroll into view.
+  const columnsClass = classNames('ycols', revealed && 'go', filter);
 
   return (
     <section className="band" style={{ paddingTop: 0 }}>
@@ -59,9 +67,8 @@ export default function YardByYear() {
         <div className="card yards">
           <div className={columnsClass} ref={columnsRef}>
             {YEARS.map((year) => (
-              // Keyed by language too, so the boxes drop in again when the language changes.
               <YearColumn
-                key={`${lang}-${year}`}
+                key={year}
                 year={year}
                 filter={filter}
                 isSelected={year === selectedYear}
@@ -78,6 +85,11 @@ export default function YardByYear() {
   );
 }
 
+/**
+ * One year: its figure on top (following the filter), a stack of boxes
+ * (one per TEU_PER_YEAR_BOX, teal local first, then amber transshipment)
+ * and the year underneath.
+ */
 function YearColumn({ year, filter, isSelected, onSelect }) {
   const { t } = useLanguage();
   const local = sumYear('teuLocal', year);

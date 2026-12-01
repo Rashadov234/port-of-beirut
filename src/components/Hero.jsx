@@ -1,6 +1,9 @@
 import { useLanguage } from '../i18n/LanguageContext';
 
-/** Headline figures for 2025 shown in the hero (labels come from the translations). */
+/**
+ * Headline figures for 2025 (labels come from the translations).
+ * Typed in by hand: update them when the data changes (see README).
+ */
 const HEADLINE_STATS = [
   { value: '944,242', labelKey: 'statContainers' },
   { value: '2,042', labelKey: 'statVessels' },
@@ -8,6 +11,7 @@ const HEADLINE_STATS = [
   { value: '784', labelKey: 'statPassengers' },
 ];
 
+/** Navy banner at the top: title, intro paragraph and four headline figures. */
 export default function Hero() {
   const { t } = useLanguage();
 

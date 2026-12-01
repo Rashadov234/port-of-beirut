@@ -1,6 +1,7 @@
 import { useEntranceDelays } from '../../hooks/useEntranceDelays';
 import { PREFERS_REDUCED_MOTION } from '../../utils/motion';
 import { CAR_COLOURS } from '../../data/harbourLayout';
+import { classNames } from '../../utils/classNames';
 
 /**
  * The parts of the harbour whose quantity follows the chosen month:
@@ -25,8 +26,6 @@ function AnimatedGroup({ id, count, entranceClass, staggerMs, renderItem }) {
   );
 }
 
-const joinClasses = (...names) => names.filter(Boolean).join(' ') || undefined;
-
 /** Small ships in two rows of ten along the horizon. */
 export function Fleet({ count }) {
   return (
@@ -39,7 +38,7 @@ export function Fleet({ count }) {
         const row = index < 10 ? 0 : 1;
         const column = index % 10;
         return (
-          <g key={index} className={joinClasses(entrance.className)} style={entrance.style}>
+          <g key={index} className={classNames(entrance.className)} style={entrance.style}>
             <use
               href="#boat"
               x={16 + column * 46 + row * 22}
@@ -73,7 +72,7 @@ export function ContainerStack({ id, count, originX, colour }) {
           height="12"
           rx="1.5"
           fill={colour}
-          className={joinClasses('bx', entrance.className)}
+          className={classNames('bx', entrance.className)}
           style={entrance.style}
         />
       )}
@@ -97,7 +96,7 @@ export function CarPark({ count }) {
           y={478 + Math.floor(index / 8) * 16}
           width="19"
           height="10"
-          className={joinClasses(entrance.className)}
+          className={classNames(entrance.className)}
           style={{ color: CAR_COLOURS[(index * 5) % CAR_COLOURS.length], ...entrance.style }}
         />
       )}

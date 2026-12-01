@@ -1,6 +1,7 @@
-import { MONTH_COUNT, YEARS, getValue, seriesMax } from '../../data/portData';
+import { MONTH_COUNT, YEARS, getValue, monthIndexOf, seriesMax } from '../../data/portData';
 import { METRIC_NAMES } from '../../i18n/translations';
 import { useLanguage } from '../../i18n/LanguageContext';
+import { classNames } from '../../utils/classNames';
 import { formatNumber } from '../../utils/format';
 
 /** Bars are never shorter than this (in %), so a tiny month is still visible. */
@@ -40,8 +41,8 @@ export default function MonthLog({ monthIndex, barMetric, isPlaying, onTogglePla
       </div>
 
       <div className="strip" tabIndex={0} aria-label={t.monthStrip} onKeyDown={handleStripKeyDown}>
-        {YEARS.map((year, yearPosition) => {
-          const firstMonth = yearPosition * 12;
+        {YEARS.map((year) => {
+          const firstMonth = monthIndexOf(year, 0);
           const monthsInYear = Math.min(12, MONTH_COUNT - firstMonth);
           return (
             <div key={year} className="yr" style={{ flex: `${monthsInYear} 0 0` }}>
@@ -52,11 +53,10 @@ export default function MonthLog({ monthIndex, barMetric, isPlaying, onTogglePla
                   const value = getValue(barMetric, index);
                   const isCurrent = index === monthIndex;
                   const barHeight = value == null ? 0 : Math.max(MIN_BAR_HEIGHT, (value / max) * 100);
-                  const className = ['mo', isCurrent && 'on', value == null && 'na'].filter(Boolean).join(' ');
                   return (
                     <button
                       key={index}
-                      className={className}
+                      className={classNames('mo', isCurrent && 'on', value == null && 'na')}
                       type="button"
                       tabIndex={-1}
                       aria-label={`${monthName(index)}: ${formatNumber(value)}`}
