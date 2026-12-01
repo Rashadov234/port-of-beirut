@@ -37,7 +37,7 @@ export default function YardByYear() {
   const columnsClass = ['ycols', revealed && 'go', filter].filter(Boolean).join(' ');
 
   return (
-    <section className="band" style={{ paddingTop: 0 }}>
+    <section className="band" id="yard" style={{ paddingTop: 0 }}>
       <div className="wrap">
         <h2>{t.yardTitle}</h2>
         <p className="hint">{t.yardIntro}</p>

@@ -7,6 +7,13 @@ const ARABIC_MONTHS = ['كانون الثاني', 'شباط', 'آذار', 'ني�
 
 export const TRANSLATIONS = {
   en: {
+    // Site header
+    navHome: 'Gherbal home',
+    navLanguage: 'Language',
+    navSearch: 'Search',
+    navDashboards: 'Dashboards',
+    sections: 'Sections',
+
     months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
 
     // Hero
@@ -96,6 +103,12 @@ export const TRANSLATIONS = {
 
   ar: {
     months: ARABIC_MONTHS,
+
+    navHome: 'الصفحة الرئيسية لغربال',
+    navLanguage: 'اللغة',
+    navSearch: 'بحث',
+    navDashboards: 'لوحات البيانات',
+    sections: 'الأقسام',
 
     title: 'بواخر أقلّ، حاويات أكثر: جولة في مرفأ بيروت',
     lede: 'كلّ شهر من كانون الثاني 2022 إلى آب 2026، مرسومًا على هيئة المرفأ نفسه. جداول المرفأ تصير سفنًا في الأفق، وحاويات في الساحة، وسيارات على الرصيف، وباخرة تغوص بقدر ما تحمل.',

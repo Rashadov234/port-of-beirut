@@ -7,7 +7,7 @@ export default function KeyFigureStamps() {
   const { t, lang } = useLanguage();
 
   return (
-    <section className="band" style={{ paddingTop: 0 }}>
+    <section className="band" id="stamps" style={{ paddingTop: 0 }}>
       <div className="wrap">
         <h2>{t.stampsTitle}</h2>
         <p className="hint">{t.stampsIntro}</p>

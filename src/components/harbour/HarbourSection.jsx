@@ -60,7 +60,7 @@ export default function HarbourSection() {
   const zoomOut = () => setFocusedMetric(null);
 
   return (
-    <section className="band">
+    <section className="band" id="harbour">
       <div className="wrap">
         <h2>{t.harbourTitle}</h2>
         <p className="hint">{t.harbourIntro}</p>

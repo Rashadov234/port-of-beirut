@@ -26,7 +26,7 @@ export default function PassengerSeats() {
   }
 
   return (
-    <section className="band" style={{ paddingTop: 0 }}>
+    <section className="band" id="passengers" style={{ paddingTop: 0 }}>
       <div className="wrap">
         <h2>{t.seatsTitle}</h2>
         <p className="hint">{t.seatsIntro}</p>
