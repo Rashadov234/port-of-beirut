@@ -8,10 +8,8 @@ const ARABIC_MONTHS = ['كانون الثاني', 'شباط', 'آذار', 'ني�
 export const TRANSLATIONS = {
   en: {
     months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
-    languageSwitch: 'عربي',
 
     // Hero
-    backToDashboard: '← The Port of Beirut in numbers',
     title: 'Fewer ships, more boxes: a walk through the Port of Beirut',
     lede: 'Every month from January 2022 to August 2026, drawn as the harbour itself. The port’s own tables become ships on the horizon, boxes in the yard, cars on the quay and a hull that sinks with the weight it carries.',
     statContainers: 'containers (TEU) in 2025, a record',
@@ -98,9 +96,7 @@ export const TRANSLATIONS = {
 
   ar: {
     months: ARABIC_MONTHS,
-    languageSwitch: 'English',
 
-    backToDashboard: '→ مرفأ بيروت بالأرقام',
     title: 'بواخر أقلّ، حاويات أكثر: جولة في مرفأ بيروت',
     lede: 'كلّ شهر من كانون الثاني 2022 إلى آب 2026، مرسومًا على هيئة المرفأ نفسه. جداول المرفأ تصير سفنًا في الأفق، وحاويات في الساحة، وسيارات على الرصيف، وباخرة تغوص بقدر ما تحمل.',
     statContainers: 'حاوية نمطية في 2025، رقم قياسي',

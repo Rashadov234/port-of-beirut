@@ -43,7 +43,7 @@ src/
 
   i18n/
     translations.js            All English and Arabic text, metric names/units, the six stamps
-    LanguageContext.jsx        Current language, RTL switch, text helpers (useLanguage)
+    LanguageContext.jsx        Current language (English by default), right-to-left for Arabic, text helpers (useLanguage)
 
   utils/
     format.js                  Number, percentage and template formatting
@@ -56,7 +56,7 @@ src/
     useElementSize.js          Measures the sparkline container
 
   components/
-    Hero.jsx                   Navy header with the language switch and 2025 figures
+    Hero.jsx                   Navy header: title, intro and 2025 figures
     ChangeBadge.jsx            Green/red "+x.x%" badge
     YardByYear.jsx             "The yard, year by year"
     KeyFigureStamps.jsx        "Six figures worth stamping" flip cards
@@ -80,7 +80,7 @@ src/
 ## How it fits together
 
 - **Month index.** Every month is one number: 0 = January 2022, 12 = January 2023 … 55 = August 2026. `getValue(metric, monthIndex)` in `portData.js` returns the figure, or `null` if it is unpublished or out of range.
-- **Language.** `useLanguage()` gives each component the current text (`t`), plus helpers to fill `{placeholders}` (`fill`), pick from `{ en, ar }` pairs (`pick`) and name a month (`monthName`). Switching to Arabic sets `dir="rtl"` on `<html>`. The CSS uses logical properties, so the layout mirrors on its own.
+- **Language.** `useLanguage()` gives each component the current text (`t`), plus helpers to fill `{placeholders}` (`fill`), pick from `{ en, ar }` pairs (`pick`) and name a month (`monthName`). The page shows English; changing the starting value in `LanguageContext.jsx` to `'ar'` shows Arabic and sets `dir="rtl"` on `<html>`. The CSS uses logical properties, so the layout mirrors on its own.
 - **Styling.** Plain CSS in `styles.css`, with no CSS framework. The short class names (`.mh`, `.ycols`, `.seat`…) come from the original page. Each section of the stylesheet starts with a comment saying what its classes mean.
 - **Animation.** Entrance animations are CSS classes (`.sail`, `.drop`, `.drive`) given staggered delays by `useEntranceDelays`. With "reduce motion" switched on in the visitor's system, all animation is turned off (`utils/motion.js` and the end of `styles.css`).
 - **No back end.** Everything is static. `npm run build` writes plain HTML, CSS and JS to `dist/`.

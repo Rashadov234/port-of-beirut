@@ -13,7 +13,8 @@ const LanguageContext = createContext(null);
  * - monthName(i):   "July 2026" / "تموز 2026" for a month index
  */
 export function LanguageProvider({ children }) {
-  const [lang, setLang] = useState('en');
+  // English by default. There is no on-page switch; set 'ar' here to show the Arabic page.
+  const [lang] = useState('en');
 
   // Mirror the language on <html> so the whole page flips to right-to-left in Arabic.
   useEffect(() => {
@@ -27,7 +28,6 @@ export function LanguageProvider({ children }) {
       lang,
       isArabic: lang === 'ar',
       t,
-      toggleLanguage: () => setLang((current) => (current === 'en' ? 'ar' : 'en')),
       fill: (key, values) => fillTemplate(t[key], values),
       pick: (pair) => pair[lang],
       monthName: (monthIndex) => `${t.months[monthIndex % 12]} ${YEARS[Math.floor(monthIndex / 12)]}`,
