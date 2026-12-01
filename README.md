@@ -34,7 +34,7 @@ vercel
 index.html                     Page shell, title and Google Fonts (Cairo)
 src/
   main.jsx                     Mounts <App /> and loads the stylesheet
-  App.jsx                      Page layout: site header, hero, four sections, footer
+  App.jsx                      Page layout: hero, four sections, footer
   styles.css                   All styles, one section per component (class names kept from the original page)
 
   data/
@@ -56,7 +56,6 @@ src/
     useElementSize.js          Measures the sparkline container
 
   components/
-    SiteHeader.jsx             Sticky top bar: logo, icon links, "Sections" menu
     Hero.jsx                   Navy header: title, intro and 2025 figures
     ChangeBadge.jsx            Green/red "+x.x%" badge
     YardByYear.jsx             "The yard, year by year"
